@@ -7,6 +7,16 @@
 
 `sudo reboot`: Reboots the system
 
+## Updates
+
+`sudo apt update`: Fetches the latest version of the package list from your distro's software repository
+
+`sudo apt upgrade`: Downloads and installs the updates for each outdated package and dependency on your system
+
+`apt list --upgradable`: Shows a list of upgradable packages
+
+`sudo apt autoremove`: Removes packages no longer required
+
 # Installation
 
 To find out exactly where the diff program resides on the filesystem:
@@ -57,3 +67,65 @@ Commands useful for directory navigation:
 `ls`: List all the files in the current directory
 
 `ls -l file1.txt`: Check the existence of file1.txt in the current directory
+
+### Find
+
+`find`: Recurses down the filesystem tree from any particular directory (or set of directories) and locates files that match specified conditions
+
+`find /usr -name gcc`: Searching for files and directories named gcc
+
+`find /usr -type d -name gcc`: Searching only for directories named gcc
+
+`find /usr -type f -name gcc`: Searching only for regular files named gcc
+
+`find -name "*.swp" -exec rm {} ';'`: -exec is used to run commands on the files found. This example finds and removes all files that end with .swp
+
+## Searching for files
+
+`updatedb`: Updates the database created by updatedb utility.
+
+`locate filename.txt`: Locates the directory of filename.txt by searching in the database created by the updatedb utility
+
+# Manual pages
+
+## Man pages
+
+For the example of the man pages the sysctl command will be used.
+
+`man -f sysctl`: List all pages on the topic
+
+`man -k sysctl`: List all pages that discuss a specific topic (even if the specified subject is not present in the name)
+
+`man -a sysctl`: Display all pages with the given name in all chapters, one after the other
+
+`man 2 sysctl`: Displays the pages in the 2nd chapter
+
+## GNU Info
+
+`info`: Displays an index of available topics. You can browse through the topic list using the regular movement keys: arrows, Page Up, and Page Down. q to quit, h for help, and Enter to select a menu item. You can view help for a particular topic by typing info topic name.
+
+## Command help
+
+`sysctl --help`: To display a short description of the command.
+
+# Processes
+
+`w`: The load average 
+
+`jobs -l`: Processes launched from the current terminal windos session
+
+`ps`: Provides information about currently running processes keyed by PID. Use the -u option to display information of processes for a specified username. The command ps -ef displays all the processes in the system in full detail. The command ps -eLf goes one step further and displays one line of information for every thread (remember, a process can contain multiple threads).
+
+`pstree`: Displays the processes running on the system in the form of a tree diagram showing the relationship between a process and its parent process and any other processes that it created.
+
+`top`: Static view of what the system is doing is useful, monitoring the system performance live over time is also valuable.
+
+# File operations
+
+`sudo mount /dev/sda5 /home`: Attach the filesystem contained in the disk partition associated with the /dev/sda5 device node into the filesystem tree at the /home mount point.
+
+`$ sudo umount /home`: To unmount the partition.
+
+`mount`: Show all presently mounted filesystems.
+
+`df`: Display information about mounted filesystems, including the filesystem type, and usage statistics about currently used and available space.
